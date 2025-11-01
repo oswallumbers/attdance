@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo Attendance App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-[Roboto] flex items-center justify-center min-h-screen">
+
+    <div id="app-container" class="w-full max-w-sm mx-auto bg-white rounded-2xl shadow-lg p-6 relative overflow-hidden">
+        
+        <!-- Login View (MODIFIED) -->
+        <div id="login-view">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-2">Employee Login</h1>
+            <p class="text-center text-gray-500 mb-6">Enter your 4-digit PIN</p>
+            
+            <!-- PIN Display -->
+            <div class="flex justify-center items-center h-14 mb-4">
+                 <div id="pin-display" class="text-4xl text-gray-400" style="letter-spacing: 0.5em;">○○○○</div>
+            </div>
+
+            <p id="login-error" class="text-red-500 text-center text-sm h-5 mb-4"></p>
+
+            <!-- Keypad container -->
+            <div id="keypad" class="grid grid-cols-3 gap-4 mb-4">
+                <!-- Keypad buttons will be generated here by JavaScript -->
+            </div>
+            
+            <!-- Login and Admin buttons are now REMOVED -->
+        </div>
+
+        <!-- Main App View (No changes) -->
+        <div id="main-view" class="hidden">
+            <div class="flex justify-between items-center mb-4"><div><h1 id="welcome-message" class="text-xl font-bold text-gray-800">Welcome!</h1><p id="current-date" class="text-sm text-gray-500"></p></div><button id="logout-btn" class="text-sm text-indigo-600 font-semibold">Logout</button></div><div id="status-card" class="text-center bg-gray-50 p-4 rounded-lg mb-4"><p id="current-time" class="text-3xl font-bold text-gray-900"></p><p id="distance-status" class="text-sm font-medium text-gray-600">Getting location...</p></div><div class="grid grid-cols-2 gap-4 mb-6"><button id="clock-in-btn" class="action-btn bg-green-500">Clock In</button><button id="clock-out-btn" class="action-btn bg-red-500">Clock Out</button><button id="lunch-start-btn" class="action-btn bg-yellow-500">Start Lunch</button><button id="lunch-end-btn" class="action-btn bg-blue-500">End Lunch</button></div><div><h2 class="text-lg font-semibold text-gray-700 mb-3">Today's Activity</h2><ul id="activity-log" class="space-y-2"></ul></div>
+        </div>
+        
+        <!-- Admin Panel View is REMOVED from this file -->
+
+        <!-- Camera Modal (No changes) -->
+        <div id="camera-modal" class="hidden absolute inset-0 bg-white z-10 p-4 flex flex-col items-center justify-center"><h2 class="text-xl font-bold mb-4">Clock-In Verification</h2><div class="w-64 h-64 rounded-full overflow-hidden border-4 border-indigo-500 mb-4"><video id="camera-feed" class="w-full h-full object-cover" autoplay playsinline></video></div><canvas id="photo-canvas" class="hidden"></canvas><button id="capture-btn" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold mb-2">Capture & Clock In</button><button id="cancel-capture-btn" class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg">Cancel</button><p id="camera-status" class="text-center text-sm mt-2 h-4"></p></div>
+    </div>
+
+    <!-- Firebase SDKs (No changes) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* Custom styles to supplement Tailwind */
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.action-btn {
+    padding: 1rem;
+    color: white;
+    font-weight: 600; /* semibold */
+    border-radius: 0.5rem; /* rounded-lg */
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+/* Style for disabled buttons */
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #9CA3AF; /* gray-400 */
+}
+
+/* List item style for logs and employees */
+.log-item, .employee-item {
+    background-color: #F9FAFB; /* gray-50 */
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #6366F1; /* indigo-500 */
+}
+
+/* UPDATED: Keypad button styles */
+.keypad-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 500;
+    background-color: #f3f4f6; /* gray-100 */
+    border-radius: 9999px; /* rounded-full */
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    /* This makes the buttons responsive squares/circles */
+    aspect-ratio: 1 / 1; 
+}
+
+.keypad-btn:hover {
+    background-color: #e5e7eb; /* gray-200 */
+}
+
+/* NEW: Active/tap state for keypad buttons */
+.keypad-btn:active {
+    transform: scale(0.95);
+    background-color: #d1d5db; /* gray-300 */
+}
+
+/* PIN display styles */
+#pin-display {
+    letter-spacing: 0.5em; /* Controls spacing between dots */
+}
+.employee-item:hover {
+    background-color: #eff6ff; /* blue-50 */
+}
+.employee-item button {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.employee-item:hover button {
+    opacity: 1;
+}
+#logs-table-body tr:nth-child(even) {
+    background-color: #f9fafb; /* gray-50 */
+}
